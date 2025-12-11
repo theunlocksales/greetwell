@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - GreetWell | Get in Touch</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Libre+Baskerville:wght@400;700&family=Raleway:wght@300;400;600;700;900&family=Philosopher:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Contact Page Specific Styles */
+        .contact-hero {
+            min-height: 60vh;
+        }
+        
+        .contact-section {
+            padding: 100px 60px;
+            background: var(--warm-white);
+        }
+        
+        .contact-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+        
+        .contact-info-block {
+            background: var(--cream);
+            padding: 60px;
+            border-radius: 25px;
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .contact-info-item {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(201, 169, 97, 0.2);
+        }
+        
+        .contact-info-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: var(--charcoal);
+            flex-shrink: 0;
+        }
+        
+        .contact-info-content h3 {
+            font-family: var(--font-heading);
+            font-size: 22px;
+            color: var(--charcoal);
+            margin-bottom: 10px;
+        }
+        
+        .contact-info-content p {
+            font-size: 16px;
+            color: var(--charcoal-light);
+            line-height: 1.8;
+            margin: 0;
+        }
+        
+        .contact-info-content a {
+            color: var(--gold-primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-info-content a:hover {
+            color: var(--gold-dark);
+            text-decoration: underline;
+        }
+        
+        .contact-form-block {
+            background: white;
+            padding: 60px;
+            border-radius: 25px;
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .form-group {
+            margin-bottom: 30px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-family: var(--font-body);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--charcoal);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid rgba(201, 169, 97, 0.3);
+            border-radius: 10px;
+            font-family: var(--font-body);
+            font-size: 16px;
+            color: var(--charcoal);
+            background: var(--warm-white);
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+            background: white;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            color: var(--charcoal);
+            border: none;
+            border-radius: 50px;
+            font-family: var(--font-body);
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-elegant);
+        }
+        
+        .map-section {
+            width: 100%;
+            height: 500px;
+            margin-top: 80px;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .map-section iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .contact-features {
+            padding: 100px 60px;
+            background: var(--cream);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .feature-box {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+        }
+        
+        .feature-box:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold-primary);
+            box-shadow: var(--shadow-elegant);
+        }
+        
+        .feature-box i {
+            font-size: 56px;
+            color: var(--gold-primary);
+            margin-bottom: 25px;
+        }
+        
+        .feature-box h3 {
+            font-family: var(--font-heading);
+            font-size: 24px;
+            color: var(--charcoal);
+            margin-bottom: 15px;
+        }
+        
+        .feature-box p {
+            font-size: 16px;
+            color: var(--charcoal-light);
+            line-height: 1.7;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 968px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-section,
+            .contact-features {
+                padding: 60px 30px;
+            }
+            
+            .contact-info-block,
+            .contact-form-block {
+                padding: 40px 30px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .contact-info-block,
+            .contact-form-block {
+                padding: 30px 20px;
+            }
+            
+            .contact-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PRELOADER -->
+    <div class="elegant-preloader">
+        <div class="preloader-ring"></div>
+        <div class="preloader-logo">GREETWELL</div>
+        <div class="preloader-tagline">Excellence in Every Harvest</div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="premium-nav">
+        <div class="nav-wrapper">
+            <a href="index.html" class="brand-logo">
+                <h1>GREETWELL</h1>
+                <div class="logo-accent">Premium Export Group</div>
+            </a>
+
+            <ul class="main-navigation">
+                <li><a href="index.html" class="nav-item">Home</a></li>
+                <li><a href="about.html" class="nav-item">About</a></li>
+                <li><a href="products.html" class="nav-item">Products</a></li>
+                <li><a href="csr.html" class="nav-item">CSR</a></li>
+                <li><a href="contact.html" class="nav-item">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="quote-btn">Get Quote</button>
+                <div class="menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO BANNER -->
+    <section class="hero-master contact-hero">
+        <div class="hero-slides-container">
+            <div class="hero-slide active">
+                <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1920&q=80');"></div>
+                <div class="hero-overlay"></div>
+                <div class="hero-content-box">
+                    <div class="hero-label">Get in Touch</div>
+                    <h1 class="hero-headline">Let's Start Your Export Journey</h1>
+                    <p class="hero-subline">Connect with India's most trusted export partner for premium vegetables, turmeric, and spices</p>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-discover">
+            <span>Contact Information</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section">
+        <div style="text-align: center; margin-bottom: 80px;">
+            <span class="section-badge">Reach Out</span>
+            <h2 class="section-massive-title">Contact GreetWell</h2>
+            <div class="divider-line center"></div>
+            <p class="showcase-subtitle">We're here to answer your questions and discuss partnership opportunities</p>
+        </div>
+
+        <div class="contact-container">
+            <!-- Contact Information -->
+            <div class="contact-info-block">
+                <div class="contact-info-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="contact-info-content">
+                        <h3>Visit Our Office</h3>
+                        <p>C/o Adwani Publishing, House N-87<br>
+                        Hingana MIDC, Nagpur<br>
+                        Maharashtra, India - 441110</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="contact-info-content">
+                        <h3>Call Us</h3>
+                        <p><a href="tel:+919588479681">+91 95884 79681</a><br>
+                        Mon - Sat: 9:00 AM - 7:00 PM IST<br>
+                        Sunday: Closed</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-info-content">
+                        <h3>Email Us</h3>
+                        <p><a href="mailto:greetwellimpexperts@gmail.com">greetwellimpexperts@gmail.com</a><br>
+                        We respond within 24 hours<br>
+                        For urgent inquiries, please call</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-item">
+                    <div class="contact-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div class="contact-info-content">
+                        <h3>WhatsApp</h3>
+                        <p><a href="https://wa.me/919588479681" target="_blank">+91 95884 79681</a><br>
+                        Quick response via WhatsApp<br>
+                        Share your requirements instantly</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-form-block">
+                <h3 style="font-family: var(--font-display); font-size: 32px; color: var(--charcoal); margin-bottom: 15px;">Send Us a Message</h3>
+                <p style="color: var(--charcoal-light); margin-bottom: 40px; font-size: 16px;">Fill out the form below and we'll get back to you within 24 hours</p>
+
+                <form id="contactForm" action="#" method="POST">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" name="lastName" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="company">Company Name</label>
+                        <input type="text" id="company" name="company">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="interest">Product Interest</label>
+                        <select id="interest" name="interest">
+                            <option value="">Select Product Category</option>
+                            <option value="turmeric">Premium Turmeric</option>
+                            <option value="vegetables">Fresh Vegetables</option>
+                            <option value="spices">Exotic Spices</option>
+                            <option value="multiple">Multiple Products</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Your Message *</label>
+                        <textarea id="message" name="message" required placeholder="Tell us about your requirements, quantity needed, destination country, etc."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane" style="margin-right: 10px;"></i>
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Google Map -->
+        <div class="map-section">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3721.5823456789!2d79.0862!3d21.0874!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjHCsDA1JzE0LjYiTiA3OcKwMDUnMTAuMyJF!5e0!3m2!1sen!2sin!4v1234567890" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </section>
+
+    <!-- CONTACT FEATURES -->
+    <section class="contact-features">
+        <div style="text-align: center; margin-bottom: 80px;">
+            <span class="section-badge">Why Partner With Us</span>
+            <h2 class="section-massive-title">Our Commitment to You</h2>
+            <div class="divider-line center"></div>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-box">
+                <i class="fas fa-shipping-fast"></i>
+                <h3>Timely Delivery</h3>
+                <p>We deliver product shipments within committed time frames. Our efficient logistics network ensures your orders reach you on schedule, every time.</p>
+            </div>
+
+            <div class="feature-box">
+                <i class="fas fa-hand-holding-usd"></i>
+                <h3>Best Price</h3>
+                <p>We provide you best prices with finest quality. Just ask for a quote and experience competitive pricing without compromising on excellence.</p>
+            </div>
+
+            <div class="feature-box">
+                <i class="fas fa-award"></i>
+                <h3>Finest Quality</h3>
+                <p>We are committed to supply best quality products to our customers. ISO certified processes ensure premium standards in every shipment.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-master">
+        <div class="cta-content">
+            <h2>Ready to Place Your Order?</h2>
+            <p>Contact us today for competitive quotes and premium quality products</p>
+            <div class="cta-buttons">
+                <a href="tel:+919588479681" class="btn-primary-large">
+                    <i class="fas fa-phone" style="margin-right: 10px;"></i>
+                    Call Now
+                </a>
+                <a href="https://wa.me/919588479681" class="btn-outline-large" target="_blank">
+                    <i class="fab fa-whatsapp" style="margin-right: 10px;"></i>
+                    WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="premium-footer">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <h3>GREETWELL</h3>
+                <p>Leading exporters of premium vegetables, spices, and golden turmeric. Connecting India's finest farms to global markets with excellence.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="csr.html">CSR Initiatives</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="products.html#turmeric">Premium Turmeric</a></li>
+                    <li><a href="products.html#vegetables">Fresh Vegetables</a></li>
+                    <li><a href="products.html#spices">Exotic Spices</a></li>
+                    <li><a href="about.html">Certifications</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Contact Info</h4>
+                <p><i class="fas fa-map-marker-alt"></i> House N-87, Hingana MIDC, Nagpur - 441110</p>
+                <p><i class="fas fa-phone"></i> +91 95884 79681</p>
+                <p><i class="fas fa-envelope"></i> greetwellimpexperts@gmail.com</p>
+                <p><i class="fas fa-clock"></i> Mon - Sat: 9AM - 7PM IST</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 GreetWell Group. All Rights Reserved.</p>
+            <div class="footer-badges">
+                <span class="badge-item">ISO 22000</span>
+                <span class="badge-item">HACCP</span>
+                <span class="badge-item">FSSAI</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP -->
+    <a href="https://wa.me/919588479681" class="whatsapp-luxury" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+    
+    <script>
+        // Contact Form Submission Handler
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // You can replace this with actual form submission logic
+            // For now, show success message
+            alert('Thank you for contacting GreetWell! We will get back to you within 24 hours.');
+            
+            // Reset form
+            this.reset();
+            
+            // Optional: Send to email or backend
+            // fetch('your-backend-url', { method: 'POST', body: JSON.stringify(data) })
+        });
+    </script>
+
+</body>
+</html>
